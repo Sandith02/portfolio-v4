@@ -3,14 +3,11 @@
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .field { display: grid; align-content: start; min-width: 0; gap: 7px; }
 .field label { display: flex; flex-wrap: wrap; gap: 5px 12px; color: #d8dedc; font-size: 12px; line-height: 1.6; }
-.field label span { color: #959fa6; font-size: 11px; }
-.field :is(input, select, textarea) { width: 100%; min-width: 0; border: 0; border-bottom: 1px solid #cadbd63d; border-radius: 0; padding: 13px 0; color: #e4e9e6; background: #0e0f111c; font: 400 16px/1.7 var(--hero-body); outline: none; color-scheme: dark; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.field :is(input, textarea) { width: 100%; min-width: 0; border: 0; border-bottom: 1px solid #cadbd63d; border-radius: 0; padding: 13px 0; color: #e4e9e6; background: #0e0f111c; font: 400 16px/1.7 var(--hero-body); outline: none; color-scheme: dark; transition: border-color 160ms ease, box-shadow 160ms ease; }
 .field :is(input, textarea)::placeholder { color: #959fa6; opacity: 1; }
-.field :is(input, select, textarea):focus { border-color: #b9dfd2; box-shadow: 0 1px 0 #b9dfd2; }
+.field :is(input, textarea):focus { border-color: #b9dfd2; box-shadow: 0 1px 0 #b9dfd2; }
 .field [aria-invalid="true"] { border-color: #e0abae; }
 .field textarea { resize: vertical; min-height: 156px; max-height: 420px; }
-.field select { cursor: pointer; }
-.field option { color: #e4e9e6; background: #16191d; }
 .fieldError { color: #e0abae; font-size: 12px; line-height: 1.6; }
 .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -26,4 +23,4 @@
 .receipt h3 { margin: 0 0 18px; font-size: 28px; font-weight: 400; letter-spacing: -.035em; color: #e4e9e6; }
 .receipt p { max-width: 400px; margin: 0 0 30px; color: #b7bbc3; font-size: 16px; line-height: 1.85; }
 @media (max-width: 1050px) { .row { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .send, .field :is(input, select, textarea) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .send, .field :is(input, textarea) { transition: none; } }

@@ -13,7 +13,7 @@ const originalFetch = global.fetch;
 const originalError = console.error;
 const keys = ['SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'VERCEL'];
 const originalEnv = Object.fromEntries(keys.map(key => [key, process.env[key]]));
-const data = { submissionId: '014928f3-1cb4-4d9d-94ab-1129980863a9', name: 'A visitor', email: 'visitor@example.com', company: '', topic: 'A project', message: 'I would like to talk about a new website.', website: '' };
+const data = { submissionId: '014928f3-1cb4-4d9d-94ab-1129980863a9', name: 'A visitor', email: 'visitor@example.com', message: 'I enjoyed the story about memories.', website: '' };
 const request = (body = data, headers = {}) => new Request('https://portfolio.test/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://portfolio.test', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 beforeEach(() => {
   process.env.SUPABASE_URL = 'https://project.supabase.co';
@@ -37,17 +37,17 @@ test('only confirms a database-acknowledged save; normalizes input and strips un
     sent = JSON.parse(options.body);
     return Response.json(sent.p_id);
   };
-  const response = await POST(request({ ...data, name: '  A visitor  ', email: 'VISITOR@example.com ', status: 'replied' }));
+  const response = await POST(request({ ...data, name: '  A visitor  ', email: 'VISITOR@example.com ', status: 'replied', company: 'Old field', topic: 'Old topic' }));
   assert.equal(response.status, 201);
   assert.deepEqual(await response.json(), { ok: true });
   assert.equal(sent.p_name, 'A visitor'); assert.equal(sent.p_email, 'visitor@example.com');
+  assert.equal(sent.p_company, null); assert.equal(sent.p_topic, null);
   assert.equal(sent.status, undefined); assert.equal(sent.p_fingerprint, null);
   assert.equal(response.headers.get('cache-control'), 'no-store');
 });
 test('invalid fields, JSON, origin, honeypots and oversized bodies never reach the database', async () => {
   assert.equal((await POST(request({ ...data, email: 'invalid', message: 'short' }))).status, 422);
   assert.equal((await POST(request({ ...data, name: ' '.repeat(20) }))).status, 422);
-  assert.equal((await POST(request({ ...data, topic: 'unlisted' }))).status, 422);
   assert.equal((await POST(request({ ...data, website: 'bot.test' }))).status, 422);
   assert.equal((await POST(request({ ...data, submissionId: 'not-a-uuid' }))).status, 400);
   assert.equal((await POST(request('invalid json'))).status, 400);

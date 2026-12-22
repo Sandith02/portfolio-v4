@@ -64,7 +64,7 @@ export function MindSplash() {
 
   if (!visible) return null;
   return (
-    <div className="mind-splash" ref={root} role="dialog" tabIndex={-1} aria-modal="true" aria-label="Quiet outside. Worlds within. Opening Sandith’s portfolio." data-lenis-prevent>
+    <div className="mind-splash" ref={root} role="dialog" tabIndex={-1} aria-modal="true" aria-label="Quiet outside. Worlds within. Opening Sandith’s world." data-lenis-prevent>
       <div className="mind-splash-canvas" ref={canvas} aria-hidden="true" />
       <div className="mind-splash-shade" aria-hidden="true" />
       <div className="mind-splash-caption"><p><span className="inner-accessible-title">Sandith Sithmaka</span><ConstructedTitle lines={["Sandith Sithmaka"]} offset={150} /></p><span>Quiet outside. Worlds within.</span></div>

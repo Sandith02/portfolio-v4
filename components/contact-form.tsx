@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import { CONTACT_EMAIL, CONTACT_LIMITS, CONTACT_TOPICS, validateContact, type ContactErrors, type ContactField } from "@/lib/contact";
+import { CONTACT_EMAIL, CONTACT_LIMITS, validateContact, type ContactErrors, type ContactField } from "@/lib/contact";
 import styles from "./contact-form.module.css";
 
 export function ContactForm() {
@@ -63,7 +63,7 @@ export function ContactForm() {
   );
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={submit} noValidate aria-label="Send an inquiry" aria-busy={state === "sending"}>
+    <form ref={formRef} className={styles.form} onSubmit={submit} noValidate aria-label="Send a message" aria-busy={state === "sending"}>
       <fieldset disabled={state === "sending"} className={styles.fields}>
         <legend className="inner-accessible-title">Your contact details and message</legend>
         <div className={styles.row}>
@@ -77,19 +77,6 @@ export function ContactForm() {
             <input id="contact-email" name="email" type="email" autoComplete="email" autoCapitalize="none" required maxLength={CONTACT_LIMITS.email} placeholder="Where can I reach you?" {...accessibility("email")} />
             {fieldError("email")}
           </div>
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="contact-company">Company or organisation <span>Optional</span></label>
-          <input id="contact-company" name="company" autoComplete="organization" maxLength={CONTACT_LIMITS.company} placeholder="If you’re reaching out for a team" {...accessibility("company")} />
-          {fieldError("company")}
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="contact-topic">What brings you here? <span>Optional</span></label>
-          <select id="contact-topic" name="topic" defaultValue="" {...accessibility("topic")}>
-            <option value="">Choose a starting point</option>
-            {CONTACT_TOPICS.map(topic => <option key={topic}>{topic}</option>)}
-          </select>
-          {fieldError("topic")}
         </div>
         <div className={styles.field}>
           <label htmlFor="contact-message">What’s on your mind?</label>

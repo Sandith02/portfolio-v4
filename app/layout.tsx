@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { worlds } from "@/lib/world-navigation";
 import { AUTHOR_NAME } from "@/lib/identity";
 import { SITE_URL, seoPages } from "@/lib/seo";
 import { SiteStructuredData } from "@/components/structured-data";
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <noscript>
           <style>{`.site-header,.mind-splash{display:none!important}.inner-hero{display:none!important}.no-script-nav{display:flex;flex-wrap:wrap;gap:24px;padding:24px;position:relative;z-index:30;background:#0b0d0f}.no-script-home{max-width:900px;margin:auto;padding:12vh 7vw}.no-script-home h1{font-size:clamp(32px,6vw,72px);line-height:1.1}.no-script-home p{font-size:18px;line-height:1.8;margin:32px 0}.no-script-home a{text-decoration:underline}.constructed-letter-final{opacity:1!important}.constructed-piece{display:none!important}`}</style>
           <nav className="no-script-nav" aria-label="Site navigation">
-            <Link href="/">Home</Link><Link href="/work">Work</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/why">Why</Link><Link href="/blogs">Threads</Link>
+            <Link href="/">Home</Link>{worlds.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
         </noscript>
         <SmoothScroll />

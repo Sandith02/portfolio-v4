@@ -31,19 +31,19 @@ export default function WhyPage() {
             <p>I leave a lot unsaid. Making gives those thoughts somewhere to go. A feeling can become a colour, a small interaction, a page that moves a little differently. Sometimes I only understand the idea once I start building it.</p>
           </section>
           <section className={styles.thought} aria-labelledby="why-follow">
-            <h2 id="why-follow">To follow an idea through.</h2>
-            <p>I’m drawn to the whole process: imagining how something could look, feel and behave, then working out how to make it real. The visual direction, the experience and the engineering all shape one another.</p>
-            <p>I like taking an idea far enough that someone can use it, question it and help make it better. That means paying attention to the details, listening to feedback and being willing to try again.</p>
+            <h2 id="why-follow">To see where a question goes.</h2>
+            <p>What would you see if you could step inside someone’s head?</p>
+            <p>I keep picturing a galaxy. A memory you haven’t thought about in years can feel impossibly far away. Then a song comes on and suddenly you’re there.</p>
           </section>
           <section className={styles.thought} aria-labelledby="why-room">
             <h2 id="why-room">To leave room for discovery.</h2>
-            <p>This portfolio gives that curiosity a place of its own. The words on the figure, the journey inward, the worlds you can wander through. They’re ways of letting you explore a little of what usually stays inside.</p>
+            <p>That’s why you can wander here. You might stop to read a word on the figure, turn a planet around or find a thought that reminds you of one of your own.</p>
             <p>Some ideas are clear. Others are still taking shape. I want to keep making room for both.</p>
           </section>
           <p className={styles.closing}>Still curious.<br /><span>Still becoming.</span></p>
           <nav className={styles.next} aria-label="Continue exploring">
-            <Link href="/work">Explore my work<ArrowUpRight size={17} aria-hidden="true" /></Link>
-            <Link href="/contact#contact-form">Start a conversation<ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link href="/blogs/is-there-a-galaxy-inside-your-head">Read about the galaxy<ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link href="/blogs">All Threads<ArrowUpRight size={17} aria-hidden="true" /></Link>
           </nav>
         </div>
       </article>

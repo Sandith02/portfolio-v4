@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     if (!key.startsWith("sb_secret_")) headers.Authorization = `Bearer ${key}`;
     const response = await fetch(url, {
       method: "POST", headers, cache: "no-store", signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ p_id: input.submissionId, p_name: data.name, p_email: data.email, p_company: data.company || null, p_topic: data.topic || null, p_message: data.message, p_fingerprint: fingerprint }),
+      body: JSON.stringify({ p_id: input.submissionId, p_name: data.name, p_email: data.email, p_company: null, p_topic: null, p_message: data.message, p_fingerprint: fingerprint }),
     });
     const result = await response.json();
     if (!response.ok) {

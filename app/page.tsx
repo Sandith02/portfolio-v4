@@ -10,10 +10,9 @@ export default function Home() {
   return <><MindSplash /><main id="main-content"><PageStructuredData page="home" /><CinematicHero />
     <noscript>
       <section className="no-script-home">
-        <h1>Sandith Sithmaka Thenuwara. Design engineer &amp; creative frontend developer.</h1>
-        <p>Quiet outside. Worlds within. I’m Sandith, based in Sri Lanka. I make interactive websites, product interfaces and visual identities, bringing design and frontend engineering together.</p>
-        <p><Link href="/work">Explore my work</Link> across corporate platforms, internal tools, brands and campaigns, or <Link href="/about">get to know me</Link>.</p>
-        <p><Link href="/why">Read why I create</Link>, follow the thoughts taking shape in <Link href="/blogs">Threads</Link>, or <Link href="/contact#contact-form">start a conversation</Link>.</p>
+        <h1>Quiet outside. Worlds within.</h1>
+        <p>I’m <Link href="/about">Sandith Sithmaka Thenuwara</Link>, a creative designer from Sri Lanka. This is where I put the things I usually leave unsaid.</p>
+        <p>Read <Link href="/why">why I made this place</Link>, wander through <Link href="/blogs">Threads</Link>, or <Link href="/contact">leave me a note</Link>.</p>
       </section>
     </noscript></main></>;
 }

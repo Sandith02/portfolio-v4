@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { World } from "@/lib/world-navigation";
 import { isMobileRendering } from "@/lib/render-budget";
 import styles from "./mind-world.module.css";
 
-export function MindPlanetIcon({ world }: { world: "about" | "work" | "contact" | "why" | "threads" }) {
+export function MindPlanetIcon({ world }: { world: World }) {
   const host = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -17,12 +18,11 @@ export function MindPlanetIcon({ world }: { world: "about" | "work" | "contact" 
       import("three"),
       import("@/lib/personal-worlds"),
       import("@/lib/thought-texture"),
-      import("@/lib/digital-globe"),
       import("@/lib/contact-globe"),
       import("@/lib/why-globe"),
       import("@/lib/threads-globe"),
       document.fonts.ready,
-    ]).then(([THREE, { createPersonalWorld }, { wordTexture }, { createDigitalGlobe }, { createContactGlobe }, { createWhyGlobe }, { createThreadsGlobe }]) => {
+    ]).then(([THREE, { createPersonalWorld }, { wordTexture }, { createContactGlobe }, { createWhyGlobe }, { createThreadsGlobe }]) => {
       if (disposed) return;
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
       renderer.setPixelRatio(Math.min(devicePixelRatio, compact ? 1 : 2));
@@ -35,13 +35,11 @@ export function MindPlanetIcon({ world }: { world: "about" | "work" | "contact" 
       const camera = new THREE.OrthographicCamera(-1.85, 1.85, 1.41, -1.41, .1, 20);
       camera.position.z = 5;
       const thoughts = world === "about" ? wordTexture(1024, true) : null;
-      const digital = world === "work" ? createDigitalGlobe() : null;
-      const personal = thoughts ? createPersonalWorld(1, thoughts) : null;
+      const personal = thoughts ? createPersonalWorld(world, thoughts) : null;
       const contact = world === "contact" ? createContactGlobe() : null;
       const why = world === "why" ? createWhyGlobe() : null;
       const threads = world === "threads" ? createThreadsGlobe() : null;
-      const planet = (digital ?? personal ?? contact ?? why ?? threads)!;
-      if (digital) { digital.root.scale.setScalar(1.15); digital.resize(32, renderer.getPixelRatio()); }
+      const planet = (personal ?? contact ?? why ?? threads)!;
       if (contact) { contact.root.scale.setScalar(1.15); contact.resize(32, renderer.getPixelRatio()); }
       if (why) why.root.scale.setScalar(1.15);
       if (threads) threads.root.scale.setScalar(1.05);
@@ -54,7 +52,6 @@ export function MindPlanetIcon({ world }: { world: "about" | "work" | "contact" 
       let frame = 0, last = 0, elapsed = 0;
       const render = () => {
         planet.root.rotation.y = elapsed * .13;
-        digital?.update(1, elapsed);
         personal?.update(elapsed, 1);
         contact?.update(elapsed, 1);
         why?.update(elapsed, 1);

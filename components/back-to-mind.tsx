@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { ArrowUpLeft } from "@phosphor-icons/react";
-import { WORLD_RETURN_EVENT } from "@/lib/world-navigation";
+import { WORLD_RETURN_EVENT, type World } from "@/lib/world-navigation";
 import { skipIntroOnNavigation } from "@/lib/intro-navigation";
 import { MindPlanetIcon } from "./mind-planet-icon";
 import styles from "./mind-world.module.css";
 
-export function BackToMind({ world }: { world: "about" | "work" | "contact" | "why" | "threads" }) {
+export function BackToMind({ world }: { world: World }) {
   return (
     <Link href={`/#${world}-world`} scroll={false} className={`inner-linkedin ${styles.back}`} onClick={event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

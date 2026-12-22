@@ -1,3 +1,4 @@
+import type { World } from "./world-navigation";
 import { isMobileRendering } from "./render-budget";
 import * as THREE from "three";
 import { createContactGlobe } from "./contact-globe";
@@ -5,7 +6,7 @@ import { createAboutRings } from "./about-rings";
 import { createThreadsGlobe } from "./threads-globe";
 import { createWhyGlobe } from "./why-globe";
 
-export function createPersonalWorld(index: number, thoughts: THREE.Texture) {
+export function createPersonalWorld(world: World, thoughts: THREE.Texture) {
   const compact = isMobileRendering();
   const root = new THREE.Group();
   const sculpture = new THREE.Group();root.add(sculpture);
@@ -15,12 +16,12 @@ export function createPersonalWorld(index: number, thoughts: THREE.Texture) {
     geometries.add(geometry);materials.add(material);
     const object = new THREE.Mesh(geometry, material);sculpture.add(object);
   }
-  const contact = index === 2 ? createContactGlobe() : undefined;
-  const threads = index === 4 ? createThreadsGlobe() : undefined;
-  const rings = index === 1 ? createAboutRings() : undefined;
-  const why = index === 3 ? createWhyGlobe() : undefined;
+  const contact = world === "contact" ? createContactGlobe() : undefined;
+  const threads = world === "threads" ? createThreadsGlobe() : undefined;
+  const rings = world === "about" ? createAboutRings() : undefined;
+  const why = world === "why" ? createWhyGlobe() : undefined;
 
-  if (index === 1) {
+  if (world === "about") {
     // ABOUT: a closed globe made from the same inscribed skin as the hero.
     const wordMaterial=(inside:boolean)=>{
       const material=new THREE.MeshPhysicalMaterial({

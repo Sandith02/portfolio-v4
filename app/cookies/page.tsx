@@ -8,7 +8,7 @@ import styles from "./cookies.module.css";
 
 export const metadata: Metadata = {
   title: "Cookie Policy | Sandith Sithmaka Thenuwara",
-  description: "How this portfolio uses cookies, local storage and optional analytics, and how to change your preferences.",
+  description: "How this site uses cookies, local storage and optional analytics, and how to change your preferences.",
   alternates: { canonical: `${SITE_URL}/cookies` },
   robots: { index: !isPreview, follow: true },
 };
@@ -21,11 +21,11 @@ export default function CookiePolicyPage() {
         <h1>Cookie policy</h1>
         <CloseCookiePolicy className={styles.close} />
       </header>
-      <p className={styles.updated}>Updated 29 September 2026</p>
+      <p className={styles.updated}>Updated 22 December 2026</p>
       <p>This policy explains how I, Sandith Sithmaka Thenuwara, use cookies and similar browser storage on sandithdev.com.</p>
       <section>
         <h2>Your choice</h2>
-        <p>Analytics are on by default when you visit. Choosing Decline turns them off in this browser; choosing Accept keeps them on and dismisses the notice. You can still explore the portfolio, read Threads and send messages or answers with analytics off. Change your choice here or through Cookie settings in the site menu.</p>
+        <p>Analytics are on by default when you visit. Choosing Decline turns them off in this browser; choosing Accept keeps them on and dismisses the notice. You can still explore the site, read Threads and send messages or answers with analytics off. Change your choice here or through Cookie settings in the site menu.</p>
         <CookieSettingsButton />
       </section>
       <section>
@@ -45,7 +45,7 @@ export default function CookiePolicyPage() {
       </section>
       <section>
         <h2>Messages, answers and external links</h2>
-        <p>Contact messages and answers you choose to send are stored privately in Supabase. They do not require analytics permission. Links to other websites, including project previews and branding documents, are covered by those websites’ own policies.</p>
+        <p>Contact messages and answers you choose to send are stored privately in Supabase. They do not require analytics permission. Links to other websites are covered by those websites’ own policies.</p>
       </section>
       <section>
         <h2>Questions?</h2>

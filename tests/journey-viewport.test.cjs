@@ -8,6 +8,7 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, filename);
 const { journeyViewportHeight } = require('../lib/journey-viewport.ts');
+const { worlds, worldReturn } = require('../lib/world-navigation.ts');
 require.extensions['.ts'] = loader;
 
 function withViewport(mobile, run) {
@@ -53,6 +54,12 @@ test('loading, fallback and reduced-motion pages use their visible height', () =
   });
 });
 
+test('each remaining planet has a return destination and the retired one does not', () => {
+  assert.deepEqual(worlds.map(stop => stop.href), ['/about', '/contact', '/why', '/blogs']);
+  assert.equal(worldReturn('#work-world'), null);
+  for (const stop of worlds) assert.equal(worldReturn(`#${stop.world}-world`), stop);
+});
+
 test('shorter mobile track preserves every destination and the complete ending', () => {
   withViewport(true, (hero, stage) => {
     global.getComputedStyle = () => ({ getPropertyValue: name => name === '--journey-screens' ? '31' : '.55' });
@@ -60,7 +67,7 @@ test('shorter mobile track preserves every destination and the complete ending',
     const unit = journeyViewportHeight(hero);
     assert.equal(unit, 700 * .55);
     assert(Math.abs((hero.clientHeight - stage.clientHeight) / unit - 30) < 1e-10);
-    for (const progress of [3.3, 7.6, 13.1, 19.35, 24.35, 28.5]) {
+    for (const progress of [...worlds.map(stop => stop.progress), 28.5]) {
       const destination = progress * unit;
       assert(Math.abs(destination / unit - progress) < 1e-10);
       assert(destination < hero.clientHeight - stage.clientHeight);

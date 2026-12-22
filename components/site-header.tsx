@@ -7,8 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, HouseSimple, X } from "@phosphor-icons/react";
 import { skipIntroOnNavigation } from "@/lib/intro-navigation";
 import { openCookieSettings } from "@/lib/cookie-consent";
-
-const links = [["Work", "/work"], ["About", "/about"], ["Contact", "/contact"], ["Why", "/why"], ["Threads", "/blogs"]];
+import { worlds } from "@/lib/world-navigation";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -64,10 +63,8 @@ export function SiteHeader() {
       </div>
       <motion.div id="site-menu" className="nav-panel" initial={false} inert={!open} aria-hidden={!open} animate={{ opacity: open ? 1 : 0, y: open ? 0 : -6, visibility: open ? "visible" : "hidden" }} transition={{ duration: reduce ? 0 : .18 }}>
         <nav aria-label="Primary navigation">
-          {links.map(([label, href]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15} weight="light" /></Link>)}
-          <a href="https://github.com/Sandith02" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" onClick={() => setOpen(false)}>GitHub<ArrowUpRight size={15} weight="light" aria-hidden="true" /></a>
+          {worlds.map(({ label, href }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15} weight="light" /></Link>)}
         </nav>
-        <Link className="nav-contact" href="/contact#contact-form" onClick={() => setOpen(false)}>Let’s connect <ArrowUpRight size={14} /></Link>
         <div className="nav-privacy">
           <Link href="/cookies" onClick={() => setOpen(false)}>Cookie policy</Link>
           <button type="button" onClick={() => { setOpen(false); requestAnimationFrame(openCookieSettings); }}>Cookie settings</button>

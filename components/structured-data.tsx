@@ -13,10 +13,7 @@ export function SiteStructuredData() {
       {
         "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME,
         alternateName: AUTHOR_ALIASES, url: `${SITE_URL}/about`,
-        jobTitle: "Design Engineer and Creative Frontend Developer",
         homeLocation: { "@type": "Country", name: "Sri Lanka" },
-        sameAs: ["https://www.linkedin.com/in/sandith02/", "https://github.com/Sandith02"],
-        knowsAbout: ["Frontend development", "Design engineering", "UI/UX design", "Next.js", "React", "TypeScript", "Three.js", "Visual identity"],
       },
       {
         "@type": "WebSite", "@id": WEBSITE_ID, url: `${SITE_URL}/`, name: AUTHOR_NAME,
@@ -32,7 +29,7 @@ export function PageStructuredData({ page: key }: { page: SeoPage }) {
   const url = `${SITE_URL}${page.path}`;
   return <JsonLd data={{
     "@context": "https://schema.org",
-    "@type": key === "about" ? "ProfilePage" : key === "contact" ? "ContactPage" : key === "work" || key === "threads" ? "CollectionPage" : "WebPage",
+    "@type": key === "about" ? "ProfilePage" : key === "contact" ? "ContactPage" : key === "threads" ? "CollectionPage" : "WebPage",
     "@id": `${url}#webpage`, url, name: page.title, description: page.description,
     inLanguage: "en", isPartOf: { "@id": WEBSITE_ID }, about: { "@id": PERSON_ID },
     author: { "@id": PERSON_ID }, ...(key === "about" ? { mainEntity: { "@id": PERSON_ID } } : {}),

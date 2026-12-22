@@ -23,17 +23,13 @@ export default function ContactPage() {
             <span className="inner-accessible-title">Something in mind?</span>
             <ConstructedTitle lines={["Something", "in mind?"]} />
           </h1>
-          <p className={styles.lead}>A project, a possibility, or a thought<br className={styles.desktopBreak} /> you’d like to share. I’m listening.</p>
+          <p className={styles.lead}>Did something here remind you of a story?<br className={styles.desktopBreak} /> I’d love to hear it.</p>
           <div className={styles.connections}>
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}<ArrowUpRight size={16} aria-hidden="true" /></a>
-            <a href="https://www.linkedin.com/in/sandith02/" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn (opens in a new tab)">Connect on LinkedIn<ArrowUpRight size={16} aria-hidden="true" /></a>
-            <a href="https://github.com/Sandith02" target="_blank" rel="noopener noreferrer" aria-label="View my GitHub (opens in a new tab)">View my GitHub<ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
-          <p className={styles.place}>Based in Sri Lanka. Open to conversations everywhere.</p>
         </header>
         <section id="contact-form" className={styles.conversation} aria-labelledby="contact-form-title">
-          <h2 id="contact-form-title">It starts with a conversation.</h2>
-          <p className={styles.formIntro}>You don’t need to have it all figured out.<br />Tell me what you’re thinking.</p>
+          <h2 id="contact-form-title">Leave me a note.</h2>
           <noscript>
             <style>{`#contact-form form{display:none}`}</style>
             <p>The form needs JavaScript. You can also <a href={`mailto:${CONTACT_EMAIL}`}>email me directly</a>.</p>

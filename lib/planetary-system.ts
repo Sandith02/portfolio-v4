@@ -1,17 +1,14 @@
 import * as THREE from "three";
-import { createDigitalGlobe } from "./digital-globe";
-import { isMobileRendering } from "./render-budget";
 import { type RenderQuality } from "./adaptive-quality";
 import { createPersonalWorld } from "./personal-worlds";
 import { createInnerGalaxyLife } from "./inner-galaxy-life";
 import { createGalaxyFinale, GALAXY_ARRIVAL_END } from "./galaxy-finale";
-import { PLANET_DEPTHS, PLANET_JOURNEY_START, PLANET_TRAVEL_PER_SCREEN, PLANET_CAMERA_Z } from "./journey-stops";
-import { WORLD_RETURN_DURATION_MS } from "./world-navigation";
+import { PLANET_JOURNEY_START, PLANET_TRAVEL_PER_SCREEN, PLANET_CAMERA_Z } from "./journey-stops";
+import { worlds, WORLD_RETURN_DURATION_MS } from "./world-navigation";
 
-// A second camera lives beyond the head. The five worlds occupy actual depth;
+// A second camera lives beyond the head. The worlds occupy actual depth;
 // scrolling translates the camera, rather than scaling a flat arrangement.
 export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLElement, thoughts: THREE.Texture) {
-  const compact = isMobileRendering();
   const boundary = hero.querySelector<HTMLElement>(".mind-boundary");
   const footer = hero.querySelector<HTMLElement>(".galaxy-footer");
   const scene = new THREE.Scene();
@@ -23,8 +20,6 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
   const nav = hero.querySelector<HTMLElement>(".planet-navigation")!;
   const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>(".planet-link"));
   const manualRotation = window.matchMedia("(min-width: 768px) and (pointer: fine)");
-  const materials: THREE.Material[] = [];
-  const geometries: THREE.BufferGeometry[] = [];
   let width = 1, height = 1, mobile = false;
   let selected = -1, enteredAt = 0, hovered = -1, routeTimer = 0;
   let lastTime = 0, dragging = -1, downX = 0, downY = 0, lastX = 0, lastY = 0, moved = false;
@@ -34,35 +29,13 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
   const destination = new THREE.Vector3();
   const projected = new THREE.Vector3();
 
-  const depths = PLANET_DEPTHS;
   let finaleStartedAt = -1;
-  const planets = depths.map((depth, index) => {
+  const planets = worlds.map(({ world, depth }) => {
     const group = new THREE.Group();
-    const personal = index > 0 ? createPersonalWorld(index, thoughts) : undefined;
-    const digital = index === 0 ? createDigitalGlobe() : undefined;
-    const geometry = index === 0 ? new THREE.SphereGeometry(1, compact ? 48 : 128, compact ? 32 : 96) : null;
-    if (geometry) geometries.push(geometry);
-    const globe = personal?.root ?? digital!.root;
-    group.add(globe);
-    const air = geometry ? new THREE.ShaderMaterial({
-      uniforms: { tint: { value: new THREE.Color(0xa7bec9) }, alpha: { value: 0 } },
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: `varying vec3 n,eye,worldN;
-        void main(){vec4 v=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);
-          worldN=normalize(mat3(modelMatrix)*normal);eye=normalize(-v.xyz);gl_Position=projectionMatrix*v;}`,
-      fragmentShader: `varying vec3 n,eye,worldN;uniform vec3 tint;uniform float alpha;
-        void main(){float edge=pow(1.-max(0.,dot(normalize(n),normalize(eye))),4.);
-          float day=smoothstep(-.3,.7,dot(normalize(worldN),normalize(vec3(-12.,9.,14.))));
-          gl_FragColor=vec4(tint,edge*day*.16*alpha);}`,
-    }) : null;
-    if (geometry && air) {
-      materials.push(air);
-      const atmosphere = new THREE.Mesh(geometry, air);
-      atmosphere.scale.setScalar(1.016);
-      globe.add(atmosphere);
-    }
+    const personal = createPersonalWorld(world, thoughts);
+    group.add(personal.root);
     scene.add(group);
-    return { group, globe, personal, digital, air, depth, radius: 1, turnX: 0, turnY: 0, velocity: 0 };
+    return { world, group, personal, depth, radius: 1, turnX: 0, turnY: 0, velocity: 0 };
   });
 
   const random = (n: number) => THREE.MathUtils.seededRandom(n);
@@ -82,7 +55,6 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
     fragmentShader: `uniform float alpha;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.67,.73,.8,(1.-smoothstep(.1,.5,d))*alpha);}`,
   });
   scene.add(new THREE.Points(starGeometry, starMaterial));
-  geometries.push(starGeometry); materials.push(starMaterial);
 
   const life = createInnerGalaxyLife(scene);
   const finale = createGalaxyFinale(scene);
@@ -192,13 +164,12 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
     // Every world sits beside the flight path, at a different longitudinal
     // distance. Its size on screen is purely perspective as we approach/pass.
     const layout = mobile
-      ? [[-1.7,-.2,1.0], [2.0,1.55,1.9], [-2.0,-1.0,.95], [1.9,-.65,1.05], [-1.75,.65,1.3]]
-      : [[-3.2,-.35,1.8], [4.4,2.8,3.4], [-4.7,-2.1,1.6], [4.0,-1.0,1.75], [-3.6,1.1,2.25]];
+      ? [[2.0,1.55,1.9], [-2.0,-1.0,.95], [1.9,-.65,1.05], [-1.75,.65,1.3]]
+      : [[4.4,2.8,3.4], [-4.7,-2.1,1.6], [4.0,-1.0,1.75], [-3.6,1.1,2.25]];
     planets.forEach((planet, i) => {
       const [x, y, radius] = layout[i];
       planet.radius = radius;
-      planet.digital?.resize(h,renderer.getPixelRatio());
-      planet.personal?.resize(h,renderer.getPixelRatio());
+      planet.personal.resize(h,renderer.getPixelRatio());
       planet.group.position.set(x, y, planet.depth);
       planet.group.scale.setScalar(radius);
     });
@@ -208,7 +179,7 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
     setQuality(quality: RenderQuality) {
       starGeometry.setDrawRange(0, quality === "high" ? starCount : quality === "balanced" ? 520 : 390);
     },
-    setEnvironment(texture: THREE.Texture) { planets.forEach(planet=>{planet.personal?.setEnvironment(texture);planet.digital?.setEnvironment(texture);}); },
+    setEnvironment(texture: THREE.Texture) { planets.forEach(planet => planet.personal.setEnvironment(texture)); },
     draw(progress: number, time: number) {
       const reveal = selected >= 0 ? 1 : THREE.MathUtils.smoothstep(progress, 2.55, 3.3);
       const rewind = hero.dataset.rewindProgress;
@@ -250,8 +221,7 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
         hero.style.setProperty("--idea-shake-scale", "1");
         return;
       }
-      // Give the opening worlds breathing room, then rejoin the existing route
-      // before About so later planet stops and return links keep their framing.
+      // Leave room for the rings around the first world as the galaxy appears.
       const openingDistance = 5 * (1 - THREE.MathUtils.smoothstep(progress, 3.3, 7));
       camera.position.set(Math.sin(travel * .012) * .12, Math.sin(travel * .02) * .08, PLANET_CAMERA_Z + openingDistance);
       camera.rotation.z = Math.sin(travel * .01) * .004;
@@ -264,8 +234,7 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
       // On a page return, ease out from near that world into its familiar orbit.
       // The overlay starts this only once the first destination frame is ready.
       if (selected < 0 && hero.dataset.returnWorld && document.documentElement.dataset.worldReturning && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const returning = ["work", "about", "contact", "why", "threads"].indexOf(hero.dataset.returnWorld);
-        const planet = planets[returning];
+        const planet = planets.find(item => item.world === hero.dataset.returnWorld);
         if (planet) {
           const age = hero.dataset.returnArrival ? Math.min(1, (performance.now() - Number(hero.dataset.returnArrival)) / WORLD_RETURN_DURATION_MS) : 0;
           const remaining = Math.pow(1 - age, 3);
@@ -298,15 +267,13 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
           planet.turnY += delta * (.023 + planet.velocity);
           planet.velocity *= Math.exp(-delta * 2.6);
         }
-        planet.globe.rotation.set(planet.turnX, planet.turnY, 0);
+        planet.personal.root.rotation.set(planet.turnX, planet.turnY, 0);
         const depth = camera.position.z - planet.group.position.z;
         const visibility = 1 - THREE.MathUtils.smoothstep(depth, 82, 120);
         planet.group.visible = finaleAge < 0 && depth > -planet.radius * 2 && visibility > .001;
         if (planet.group.visible) {
-          planet.digital?.update(reveal * visibility, time);
-          planet.personal?.update(time, reveal * visibility);
+          planet.personal.update(time, reveal * visibility);
         }
-        if (planet.air) planet.air.uniforms.alpha.value = reveal * visibility * (hovered === i ? 1.3 : 1);
         projected.copy(planet.group.position).project(camera);
         const radiusPx = planet.radius / (Math.max(.1, depth) * Math.tan(THREE.MathUtils.degToRad(19))) * height / 2;
         const link = links[i];
@@ -317,9 +284,9 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
         link.setAttribute("aria-hidden", onScreen ? "false" : "true");
         link.style.left = `${(projected.x * .5 + .5) * width}px`;
         link.style.top = `${(-projected.y * .5 + .5) * height}px`;
-        link.style.width = `${Math.max(54, radiusPx * (i === 1 ? 3 : 2))}px`;
-        link.style.height = `${radiusPx * (i === 1 ? 2.5 : 2)}px`;
-        link.style.setProperty("--planet-label-top", `${radiusPx * (i === 1 ? 2.5 : 2) + 14}px`);
+        link.style.width = `${Math.max(54, radiusPx * (planet.world === "about" ? 3 : 2))}px`;
+        link.style.height = `${radiusPx * (planet.world === "about" ? 2.5 : 2)}px`;
+        link.style.setProperty("--planet-label-top", `${radiusPx * (planet.world === "about" ? 2.5 : 2) + 14}px`);
       });
       // Only the approaching world gets a caption. Distant destinations are
       // discoveries ahead, not a second row of navigation competing for attention.
@@ -333,7 +300,7 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
     dispose() {
       manualRotation.removeEventListener("change", syncManualRotation);
       window.clearTimeout(routeTimer);
-      planets.forEach(planet=>{planet.personal?.dispose();planet.digital?.dispose();});
+      planets.forEach(planet => planet.personal.dispose());
       life.dispose();
       finale.dispose();
       links.forEach(link => {
@@ -348,8 +315,8 @@ export function createPlanetarySystem(renderer: THREE.WebGLRenderer, hero: HTMLE
         link.removeEventListener("pointerleave", onLeave);
         link.removeEventListener("blur", onLeave);
       });
-      materials.forEach(material => material.dispose());
-      geometries.forEach(geometry => geometry.dispose());
+      starMaterial.dispose();
+      starGeometry.dispose();
     },
   };
 }

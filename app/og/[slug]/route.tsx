@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 const sectionNames: Record<SeoPage, string> = {
-  home: "Inside my mind", about: "About", work: "Work",
+  home: "Inside my mind", about: "About",
   contact: "Contact", why: "Why", threads: "Threads",
 };
 
@@ -33,7 +33,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
 
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", background: "#0b0d0f", color: "#e4e8e7", fontFamily: "Manrope", position: "relative" }}>
-      {/* Same sky as the portfolio, embedded so generation needs no remote assets. */}
+      {/* Same sky as the site, embedded so generation needs no remote assets. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img alt="" src={`data:image/jpeg;base64,${galaxy.toString("base64")}`} width={1200} height={630} style={{ position: "absolute", inset: 0, objectFit: "cover" }} />
       <div style={{ display: "flex", position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(11,13,15,0.72), rgba(11,13,15,0.3) 65%, rgba(11,13,15,0.12))" }} />
